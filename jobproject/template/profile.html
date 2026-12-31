@@ -1,0 +1,47 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile | CareerTrack</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>CareerTrack</h2>
+    <a href="{% url 'dashboard' %}" style="color:white;">
+        Dashboard
+    </a>
+</nav>
+
+<div class="page-container">
+
+    <h1>My Profile</h1>
+
+    <div class="profile-card">
+
+        <h2>Personal Information</h2>
+
+        <p><strong>Username:</strong> {{ user.username }}</p>
+
+        <p><strong>First Name:</strong> {{ user.first_name }}</p>
+
+        <p><strong>Last Name:</strong> {{ user.last_name }}</p>
+
+        <p><strong>Email:</strong> {{ user.email }}</p>
+
+        <p><strong>Date Joined:</strong> {{ user.date_joined|date:"d M Y" }}</p>
+
+        <br>
+
+        <a href="{% url 'dashboard' %}" class="primary-btn">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

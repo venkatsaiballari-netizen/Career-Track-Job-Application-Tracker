@@ -1,0 +1,54 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Application | CareerTrack</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>CareerTrack</h2>
+    <a href="{% url 'job_list' %}" style="color:white;">
+        Back to Applications
+    </a>
+</nav>
+
+<div class="page-container">
+
+    <h1>Edit Job Application</h1>
+
+    <div class="form-card">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label>{{ field.label }}</label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small class="error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="primary-btn">
+                Update Application
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

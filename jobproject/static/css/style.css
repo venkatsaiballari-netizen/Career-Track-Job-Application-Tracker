@@ -1,0 +1,302 @@
+
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fc;
+    color: #252b42;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    background: #263f83;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.navbar h2 {
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.navbar div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* LOGOUT BUTTON */
+
+.logout-btn {
+    background: white;
+    color: #263f83;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #dce5ff;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard {
+    padding: 40px 5%;
+}
+
+.dashboard h1 {
+    font-size: 30px;
+    color: #263f83;
+    margin-bottom: 10px;
+}
+
+.dashboard > p {
+    color: #7b8298;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+/* =========================
+   STATISTICS CARDS
+========================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    border-left: 5px solid #3157c8;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.09);
+}
+
+.stat-card h3 {
+    font-size: 15px;
+    color: #777f96;
+    font-weight: 600;
+}
+
+.stat-card h1 {
+    font-size: 34px;
+    margin-top: 15px;
+    color: #3157c8;
+}
+
+/* Individual card borders */
+
+.stat-card:nth-child(2) {
+    border-left-color: #e6a23c;
+}
+
+.stat-card:nth-child(2) h1 {
+    color: #e6a23c;
+}
+
+.stat-card:nth-child(3) {
+    border-left-color: #20a779;
+}
+
+.stat-card:nth-child(3) h1 {
+    color: #20a779;
+}
+
+.stat-card:nth-child(4) {
+    border-left-color: #e65b69;
+}
+
+.stat-card:nth-child(4) h1 {
+    color: #e65b69;
+}
+
+/* =========================
+   WELCOME SECTION
+========================= */
+
+.welcome-card {
+    background: white;
+    padding: 35px;
+    margin-top: 35px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+}
+
+.welcome-card h2 {
+    color: #263f83;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.welcome-card p {
+    color: #777f96;
+    line-height: 1.7;
+}
+
+/* =========================
+   AUTHENTICATION PAGES
+========================= */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #263f83, #7189d5);
+}
+
+.auth-card {
+    width: 420px;
+    max-width: 100%;
+    background: white;
+    padding: 38px;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+}
+
+.auth-card h1 {
+    color: #3157c8;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.auth-card h2 {
+    margin: 25px 0 15px;
+    color: #263f83;
+}
+
+.auth-card p {
+    text-align: center;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.auth-card label {
+    display: block;
+    margin: 13px 0 7px;
+    font-weight: 600;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce1ed;
+    border-radius: 7px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.auth-card input:focus {
+    border-color: #3157c8;
+    box-shadow: 0 0 5px rgba(49,87,200,0.2);
+}
+
+.auth-card button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 22px;
+    background: #3157c8;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.auth-card button:hover {
+    background: #203f9c;
+}
+
+.auth-card a {
+    color: #3157c8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.error {
+    display: block;
+    color: #d93025;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.success {
+    color: #16834b !important;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 992px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .navbar div {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .dashboard {
+        padding: 25px 5%;
+    }
+
+    .dashboard h1 {
+        font-size: 25px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 22px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+}

@@ -1,0 +1,55 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Job | CareerTrack</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>CareerTrack</h2>
+    <div>
+        <a href="{% url 'dashboard' %}" style="color:white;">Dashboard</a>
+        <a href="{% url 'job_list' %}" style="color:white;">Applications</a>
+    </div>
+</nav>
+
+<div class="page-container">
+
+    <h1>Add New Job Application</h1>
+    <p>Keep track of your new career opportunities.</p>
+
+    <div class="form-card">
+
+        <h2>Job Details</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small class="error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="primary-btn">
+                Save Application
+            </button>
+
+        </form>
+
+        <br>
+        <a href="{% url 'job_list' %}">Back to Applications</a>
+
+    </div>
+</div>
+
+</body>
+</html>

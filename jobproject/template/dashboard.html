@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareerTrack | Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>CareerTrack</h2>
+
+    <div>
+        <span>Welcome, {{ user.first_name|default:user.username }}</span>
+
+        <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </div>
+</nav>
+
+
+<div class="stats">
+
+    <div class="stat-card">
+        <h3>Total Applications</h3>
+        <h1>{{ total_jobs }}</h1>
+    </div>
+
+    <div class="stat-card">
+        <h3>Interviews</h3>
+        <h1>{{ total_interviews }}</h1>
+    </div>
+
+    <div class="stat-card">
+        <h3>Selected</h3>
+        <h1>{{ total_selected }}</h1>
+    </div>
+
+    <div class="stat-card">
+        <h3>Rejected</h3>
+        <h1>{{ total_rejected }}</h1>
+    </div>
+
+</div>
+
+<div class="welcome-card">
+
+    <h2>Recent Applications</h2>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Applied Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for job in recent_jobs %}
+                <tr>
+                    <td>{{ job.company_name }}</td>
+                    <td>{{ job.job_role }}</td>
+                    <td>{{ job.status }}</td>
+                    <td>{{ job.application_date }}</td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="4">No applications added yet.</td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <br>
+
+    <a href="{% url 'add_job' %}" class="primary-btn">
+        + Add New Application
+    </a>
+
+    <a href="{% url 'job_list' %}" class="secondary-btn">
+        View All Applications
+    </a>
+
+</div>
+
+</body>
+</html>
